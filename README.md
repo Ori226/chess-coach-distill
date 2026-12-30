@@ -10,6 +10,14 @@ Built with free chess tools (`Stockfish` + `python-chess`) and a small language 
 
 ![Offline AI Chess Coach Trainer](images/trainer-screen.png)
 
+### 💬 Example Conversation
+
+Here is an unedited response from **`Qwen/Qwen3.5-2B` + `GRPO v8`** on a real opening blunder (`3...Nf6??` allowing `4. Qxf7#`), taken verbatim from [`evaluations/eval_grpo_v8.json`](evaluations/eval_grpo_v8.json) (Example #1, Judge score `5/5`, `0` factual errors):
+
+> **You:** Explain simply why the move I played was bad, and what the idea behind Stockfish's best move is.
+>
+> **AI Coach (`Qwen/Qwen3.5-2B` + `GRPO v8`):** Your move Nf6 was bad because it left the f7-pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move g6 attacks the queen on h5, forcing it to retreat and preventing the mate.
+
 ---
 
 ## ✨ What Can It Do?
@@ -78,6 +86,8 @@ Before asking for a rematch, I spent a few hours turning my own past games into 
 
 That quick weekend hack grew into a deeper engineering question: could I pair free chess tools with a compact `2B` language model that runs locally and explains my mistakes in plain English without hallucinating chess rules?
 
+*(The full personal story is written up in the companion blog post `offline-ai-chess-coach.md` — a public link will be added here once the blog repository is published.)*
+
 ---
 
 ## ⚙️ How It Works
@@ -121,7 +131,12 @@ In our experiments on 50-position validation slices, grounding the model in `boa
 
 ## 🛠️ Train Your Own Model
 
-Training and evaluation were run on a single **RTX 3060 (12GB VRAM)**. Approximate runtimes: `~15–70 min` for SFT (depending on dataset size) and `~26 min` for 100 GRPO steps.
+Training your own model is **completely optional**—the basic blunder trainer runs on any CPU with no GPU required. The fine-tuned models in this project were trained on a single **RTX 3060 (12GB VRAM)** using supervised fine-tuning (SFT) followed by reinforcement learning (GRPO). Note that generating teacher data and running external LLM-as-a-Judge evaluations may incur API costs, whereas the GRPO reward computation (`chess_reward.py`) runs locally at `$0` API cost.
+
+<details>
+<summary><b>Show the complete training and evaluation workflow</b></summary>
+
+Approximate runtimes on an RTX 3060 (12GB VRAM): `~15–70 min` for SFT (depending on dataset size) and `~26 min` for 100 GRPO steps.
 
 ```bash
 # Install training & evaluation dependencies
@@ -142,6 +157,8 @@ chess-coach-eval --base Qwen/Qwen3.5-2B --lora chess_qwen35_2b_grpo_lora/policy 
 # 5. Serve the trainer with your newly trained adapter
 chess-coach-serve
 ```
+
+</details>
 
 ---
 
