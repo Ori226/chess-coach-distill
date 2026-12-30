@@ -1,0 +1,615 @@
+{
+  "summary": {
+    "total": 50,
+    "mean_loss": 0.51,
+    "mean_ppl": 1.67,
+    "clean_lang": 50,
+    "mentions_both": 50,
+    "judged": 50,
+    "avg_judge_score_1_to_5": 4.36,
+    "factual_error_count": 8,
+    "factual_error_pct": 16.0
+  },
+  "results": [
+    {
+      "puzzle_id": 69,
+      "played_san": "Nf6",
+      "best_san": "g6",
+      "student": "Your move Nf6 was bad because it left the f7-pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move g6 attacks the queen on h5, forcing it to retreat and preventing the mate.",
+      "teacher": "Your move Nf6 was bad because it left the f7-pawn undefended, allowing White’s queen to capture it with Qxf7# for immediate checkmate. Stockfish’s best move g6 attacks your queen, forcing it away from the h5-square and preventing that mate threat.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Accurately states Nf6 leaves f7 undefended, Qxf7# is immediate mate, and g6 attacks the queen on h5 to prevent the mate; matches Stockfish facts and teacher reference."
+      }
+    },
+    {
+      "puzzle_id": 71,
+      "played_san": "Nf6",
+      "best_san": "g6",
+      "student": "Your move Nf6 was bad because it left the f7-pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move g6 attacks the queen on h5, forcing it to retreat and preventing the mate.",
+      "teacher": "Your move Nf6 was bad because it ignored the immediate threat on f7, allowing White’s queen to capture that pawn with Qxf7# for checkmate. Stockfish’s best move g6 attacks your queen, forcing it away from the h5–e8 diagonal and preventing the mate on f7.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly identifies Nf6 as a blunder allowing Qxf7# mate and g6 as the best move attacking the queen on h5 to prevent mate; no factual errors."
+      }
+    },
+    {
+      "puzzle_id": 72,
+      "played_san": "Bc5",
+      "best_san": "g6",
+      "student": "Your move, Bc5, was bad because it left the f7 pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move, g6, attacks the White queen on h5, forcing it to retreat and preventing the mate.",
+      "teacher": "Your move Bc5 was bad because it left f7 completely undefended, allowing White’s queen to capture on f7 for immediate checkmate. Stockfish’s best move g6 attacks your queen with the pawn, forcing it away and preventing the mate threat on f7.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly identifies the undefended f7 pawn, the Qxf7# mate, and g6 attacking the queen to prevent it."
+      }
+    },
+    {
+      "puzzle_id": 75,
+      "played_san": "Nf6",
+      "best_san": "g6",
+      "student": "Your move Nf6 was bad because it left the f7-pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move g6 attacks the queen on h5, forcing it to retreat and preventing the mate.",
+      "teacher": "Your move Nf6 was bad because it left the f7-pawn undefended, allowing White’s queen to capture it with Qxf7# for immediate checkmate. Stockfish’s best move g6 attacks your queen, forcing it away from the h5-e8 diagonal so that f7 remains protected and the game can continue normally.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "The student correctly identifies the Nf6 blunder, the f7-pawn being undefended, the immediate Qxf7# checkmate, and the best move g6 attacking the queen on h5 to prevent the mate."
+      }
+    },
+    {
+      "puzzle_id": 78,
+      "played_san": "Bc5",
+      "best_san": "g6",
+      "student": "Your move Bc5 was bad because it ignored the immediate threat on f7, allowing White to play Qxf7# and deliver checkmate. Stockfish's best move g6 attacks the White queen directly, forcing it to retreat and preventing the mate.",
+      "teacher": "Your move Bc5 was bad because it left f7 completely undefended, allowing White’s queen to capture it with Qxf7# for immediate checkmate. Stockfish’s best move g6 attacks your queen, forcing it away and giving Black time to develop safely.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly identifies Bc5 leaving f7 undefended, Qxf7# checkmate, and g6 attacking the White queen as the best move."
+      }
+    },
+    {
+      "puzzle_id": 88,
+      "played_san": "Nxg3",
+      "best_san": "Qxg3",
+      "student": "Your move, Nxg3, was bad because it only won a pawn while leaving your queen on h4 vulnerable to the immediate reply Nf3, which attacks it and forces it to retreat. Stockfish's best move, Qxg3#, is checkmate on the spot because the queen captures the pawn on g3 and attacks the king on e1, which has no escape squares.",
+      "teacher": "Your move Nxg3 was bad because it ignored that your queen on h4 was already attacking g3, and after White replies Nf3 your queen is forced to retreat, losing your initiative. Stockfish's best move Qxg3# uses the queen instead, delivering immediate checkmate by capturing on g3 and attacking the undefended White king.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states Nxg3 wins only a pawn, Nf3 attacks the queen on h4 forcing retreat, and Qxg3# is immediate checkmate by capturing g3 and attacking the king on e1."
+      }
+    },
+    {
+      "puzzle_id": 382,
+      "played_san": "Nd3",
+      "best_san": "Nf6",
+      "student": "Your move Nd3+ was bad because the knight lands on a square where it is attacked once and defended zero times, so White simply captures it with Bxd3 and you lose the knight for nothing. Stockfish's Nf6 instead develops the knight to a safe, well-defended square where it attacks your e4-pawn, keeping your material intact.",
+      "teacher": "Your move, Nd3+, was bad because the knight moved to a square where it was attacked once and defended zero times, so White simply captured it with Bxd3 and you lost the knight for nothing. Stockfish's best move, Nf6, develops your other knight to a safe, well-defended square while attacking White's e4-pawn, keeping your material intact.",
+      "judge": {
+        "score": 4,
+        "factual_error": true,
+        "reason": "Mostly accurate, but says Nf6 attacks 'your' e4-pawn; the e4-pawn is White's, so the piece color is wrong."
+      }
+    },
+    {
+      "puzzle_id": 442,
+      "played_san": "a3",
+      "best_san": "Bh3",
+      "student": "Your move a3 was bad because it left your bishop on e6 undefended, allowing Black to capture it immediately with Nxe6. Stockfish's best move Bh3 moves that bishop to safety while also defending the g2 pawn.",
+      "teacher": "Your move a3 was bad because it ignored that your bishop on e6 was already under attack, allowing the knight on d4 to capture it immediately. Stockfish's best move Bh3 saves that bishop by moving it to a safe square where it also defends your g2 pawn.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly identifies the undefended bishop on e6, the immediate Nxe6 capture, and Bh3 as the saving move that also defends g2, matching the verified facts and teacher reference."
+      }
+    },
+    {
+      "puzzle_id": 570,
+      "played_san": "Rxh7",
+      "best_san": "Nb4",
+      "student": "Your move, Rxh7, was bad because it simply hung your rook: after Qxh7, White's queen captures it for free, and you have lost a rook for only a knight. Stockfish's best move, Nb4, instead attacks White's queen on d3 with your knight, forcing it to move and keeping your rook safe while maintaining pressure.",
+      "teacher": "Your move Rxh7 was bad because it simply hung your rook: White’s queen recaptures immediately with Qxh7, and your rook had no defender on h7. Stockfish’s best move Nb4 instead attacks White’s queen on d3 and the c2 pawn, forcing White to move the queen and keeping your rook safe.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states Rxh7 hangs the rook to Qxh7 with no defender, and that Nb4 attacks the queen on d3, matching Stockfish facts."
+      }
+    },
+    {
+      "puzzle_id": 612,
+      "played_san": "Qg5",
+      "best_san": "gxh6",
+      "student": "Your move Qg5 was bad because it placed your queen on a square where the bishop on h6 could simply capture it for free. Stockfish's best move, gxh6, instead removes that dangerous bishop, eliminating the immediate threat to your queen.",
+      "teacher": "Your move Qg5 was bad because it placed your queen on a square already attacked by the bishop on h6, allowing the simple reply Bxg5 to win your queen for free. Stockfish's best move, gxh6, captures that dangerous bishop immediately, removing the threat to your queen and preventing the loss of material.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states Qg5 hangs the queen to Bxg5 and that gxh6 captures the bishop, matching Stockfish facts."
+      }
+    },
+    {
+      "puzzle_id": 701,
+      "played_san": "Qc4",
+      "best_san": "Qxd4",
+      "student": "Your move Qc4 was bad because it left your queen undefended on c4, allowing Black to capture your knight on d4 with Nxd4 and win material. Stockfish's best move Qxd4 captures that knight immediately, removing the threat and keeping your queen safe.",
+      "teacher": "Your move Qc4 was bad because it left your queen undefended on c4 while only attacking the knight, allowing Black to simply play e5 and push your queen away without resolving the threat. Stockfish's best move Qxd4 captures the knight immediately, and although Black can recapture with the queen, your knight on e2 then takes back, leaving you up a full piece.",
+      "judge": {
+        "score": 3,
+        "factual_error": true,
+        "reason": "Correctly notes Qc4 leaves the queen undefended, but wrongly says Black's Nxd4 captures White's knight (it's Black's own knight moving to d4) and claims Qxd4 keeps the queen safe when Black's Qxd4 recaptures it."
+      }
+    },
+    {
+      "puzzle_id": 702,
+      "played_san": "Ng4",
+      "best_san": "Nc6",
+      "student": "Your move Ng4 was bad because it left the g7 pawn completely undefended, allowing White to capture it immediately with Qxg7. Stockfish's best move Nc6 develops the knight to a safe square where it attacks your queen on e5, forcing White to spend a move saving it.",
+      "teacher": "Your move, Ng4, was bad because it left the g7 pawn completely undefended, allowing White's queen to capture it with check and win a rook on h8. Stockfish's best move, Nc6, develops the knight to a safe square where it attacks your queen and forces it to retreat, while also defending key pieces like the bishop on e7.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "The student correctly identifies the g7 pawn as undefended and the Qxg7 refutation, and correctly describes Nc6 as attacking the queen on e5. The answer is accurate and omits the check/rook detail from the reference, which is acceptable."
+      }
+    },
+    {
+      "puzzle_id": 738,
+      "played_san": "Qf4",
+      "best_san": "Qh3",
+      "student": "Your move Qf4 was bad because it walks into an immediate knight fork with Ne2+, which wins your queen after your king moves. Stockfish's Qh3 avoids that fork while keeping your queen safe and still defending your e4-pawn.",
+      "teacher": "Your move Qf4 was bad because it left your king vulnerable to the immediate knight fork Ne2+, which forces your king to h1 and allows Black to win material. Stockfish's Qh3 is better because it keeps your queen safe on a defended square while still attacking h7, avoiding the dangerous knight check on e2.",
+      "judge": {
+        "score": 2,
+        "factual_error": true,
+        "reason": "The move Ne2+ is a knight check, not a fork, and it does not win the queen; the student also misstates the queen's defense, which is on e4 pawn, not the stated safe square."
+      }
+    },
+    {
+      "puzzle_id": 751,
+      "played_san": "Bf7",
+      "best_san": "Nc3",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since the f7-square is defended by the king and your bishop has no escape. Stockfish's Nc3 instead develops a piece safely, keeping your position solid while maintaining pressure on Black's center.",
+      "teacher": "Your move Bf7+ simply blunders the bishop, because after Kxf7 Black captures it for free and you gain nothing. Stockfish's Nc3 develops a piece to a safe, well-defended square while reinforcing your e4-pawn and keeping your advantage.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the bishop blunder and Kxf7 capture; minor imprecision saying f7 is 'defended by the king' (the king captures it) and vague 'pressure on center' claim, but no real chess error."
+      }
+    },
+    {
+      "puzzle_id": 769,
+      "played_san": "Bxf7",
+      "best_san": "Nxe4",
+      "student": "Your move Bxf7+ was bad because the bishop is simply lost to Kxf7, and after Nxe4 you have only traded a bishop for a pawn while leaving Black’s strong center intact. Stockfish’s Nxe4 instead wins a pawn and attacks the queen and knight, forcing Black to respond to the threat.",
+      "teacher": "Your move Bxf7+ simply loses the bishop to Kxf7, since the f7-square has no defender and your bishop has no escape. Stockfish's Nxe4 instead wins material immediately by capturing the pawn on e4 while attacking both the queen on d6 and the knight on f6.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly states the bishop is lost to Kxf7 and that Nxe4 wins a pawn while attacking queen and knight; minor imprecision in saying 'after Nxe4' (the refutation is Kxf7 then Nxe4) and slight extra positional phrasing, but no factual chess errors."
+      }
+    },
+    {
+      "puzzle_id": 828,
+      "played_san": "d4",
+      "best_san": "Qxc3",
+      "student": "Your move d4 was bad because it left your knight on f3 undefended, allowing Black to capture it immediately with Nxd4. Stockfish's best move Qxc3 simply captures the undefended black knight on c3, winning a piece for free.",
+      "teacher": "Your move d4 was bad because it simply hung your pawn: Black's knight on c6 could immediately capture it on d4, and your recapture with the f3-knight only trades knights while losing the pawn. Stockfish's Qxc3 instead wins the undefended black knight on c3 outright, giving you a decisive material advantage.",
+      "judge": {
+        "score": 2,
+        "factual_error": true,
+        "reason": "Claims d4 left the f3 knight undefended and that Nxd4 captures it, but Nxd4 captures the pawn on d4; the knight is not the piece lost."
+      }
+    },
+    {
+      "puzzle_id": 913,
+      "played_san": "Bf7",
+      "best_san": "Nc3",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since the f7-square is defended by the king and your bishop has no escape. Stockfish's Nc3 instead develops a piece safely, keeping your position solid while maintaining pressure on Black's center.",
+      "teacher": "Your move Bf7+ simply blunders the bishop, as the Black king can immediately capture it with Kxf7, winning the piece for nothing. Stockfish's Nc3 instead develops a piece to safety, defends your e4-pawn, and keeps a solid advantage.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the bishop blunder and Kxf7 capture; minor imprecision about the bishop having no escape and slight positional embellishment, but no factual chess errors."
+      }
+    },
+    {
+      "puzzle_id": 926,
+      "played_san": "Bf7",
+      "best_san": "Nc3",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since the f7-square is defended by the king and your bishop has no escape. Stockfish's Nc3 instead develops a piece safely, keeping your position solid while maintaining pressure on Black's center.",
+      "teacher": "Your move Bf7+ simply blunders the bishop, as the black king can immediately capture it with Kxf7. Stockfish's Nc3 develops a piece to a safe square while defending your e4-pawn, keeping your advantage.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the bishop blunder and Kxf7 capture; minor unsupported positional claim about 'pressure on Black's center' and omits the e4-pawn defense detail."
+      }
+    },
+    {
+      "puzzle_id": 927,
+      "played_san": "Qf3",
+      "best_san": "d4",
+      "student": "Your move Qf3 was bad because it left your knight on e5 undefended, allowing Black to capture it immediately with Qxe5. Stockfish's best move d4 defends that knight on e5, preventing the immediate loss of material.",
+      "teacher": "Your move Qf3 was bad because it left your knight on e5 undefended, allowing Black to simply capture it with Qxe5. Stockfish's d4 instead defends that knight with the pawn, keeping the piece safe and maintaining equality.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly identifies the undefended knight on e5, the Qxe5 refutation, and that d4 defends the knight without inventing tactics."
+      }
+    },
+    {
+      "puzzle_id": 991,
+      "played_san": "Bf7",
+      "best_san": "Nc3",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since the f7-square is defended by the king and your bishop has no escape. Stockfish's Nc3 instead develops a piece safely, keeping your position solid while maintaining pressure on Black's center.",
+      "teacher": "Your move Bf7+ was bad because the bishop lands on f7 with no defenders, so Black simply plays Kxf7 and wins your bishop for free. Stockfish's Nc3 is best because it develops the knight to a safe, well-defended square while reinforcing your e4 pawn.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the undefended bishop on f7 and Kxf7 refutation; Nc3 description is slightly vague but not factually wrong."
+      }
+    },
+    {
+      "puzzle_id": 1003,
+      "played_san": "Nh4",
+      "best_san": "Bf4",
+      "student": "Your move Nh4 was bad because it left your bishop on g5 undefended, allowing Black to capture it immediately with Qxg5. Stockfish's best move Bf4 retreats the bishop to safety while keeping pressure on Black's d6-bishop and h6-pawn.",
+      "teacher": "Your move Nh4 was bad because it left your bishop on g5 undefended, allowing Black to simply capture it with Qxg5. Stockfish's best move Bf4 retreats the bishop to safety while attacking Black's bishop on d6 and pawn on h6.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Accurately states Nh4 leaves the g5 bishop undefended and Qxg5 captures it, and correctly describes Bf4 retreating while attacking the d6 bishop and h6 pawn, matching the verified facts."
+      }
+    },
+    {
+      "puzzle_id": 1027,
+      "played_san": "Bf7",
+      "best_san": "Nc3",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since the f7-square is defended by the king and your bishop has no escape. Stockfish's Nc3 instead develops a piece safely, keeping your position solid while maintaining pressure on Black's center.",
+      "teacher": "Your move Bf7+ was bad because the bishop lands on f7 with no defenders, so Black simply replies Kxf7 and wins your bishop for nothing. Stockfish's Nc3 is best because it develops the knight to a safe, well-defended square while keeping your center and pieces coordinated.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states the bishop is undefended on f7 and captured by Kxf7, and that Nc3 is the safe developing best move; no invented tactics."
+      }
+    },
+    {
+      "puzzle_id": 1055,
+      "played_san": "Nxf2",
+      "best_san": "Qxd1",
+      "student": "Your move, Nxf2, was bad because the knight lands on a square where it is attacked once and defended zero times, so White simply captures it with Kxf2 and you lose the knight for only a pawn. Stockfish's best move, Qxd1+, instead trades queens with check, forcing White to respond while keeping your knight safe and maintaining material equality.",
+      "teacher": "Your move Nxf2 was bad because it simply hung your knight: White's king can immediately capture it with Kxf2, leaving you down a full piece for only a pawn. Stockfish's best move Qxd1+ instead trades queens first, removing White's defender of the f2-square so that after Nxd1 your knight on g4 can safely capture on e5 without being taken.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies Nxf2 as hanging the knight to Kxf2 and Qxd1+ as the best move trading queens with check; minor imprecision in saying it 'maintains material equality' rather than the concrete follow-up Nxd1 Nxe5."
+      }
+    },
+    {
+      "puzzle_id": 1066,
+      "played_san": "Bf7",
+      "best_san": "Nc3",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since the f7-square is defended by the king and your bishop has no escape. Stockfish's Nc3 instead develops a piece safely, keeping your position solid while maintaining pressure on Black's center.",
+      "teacher": "Your Bf7+ simply hangs the bishop, as Black replies Kxf7 and wins it for nothing. Stockfish's Nc3 develops a piece with tempo by defending e4 and preparing to meet ...d5 with exd5.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies Bf7+ hangs the bishop to Kxf7 and that Nc3 is the best move, but the final sentence is vague ('position solid', 'pressure on center') rather than the concrete fact that Nc3 defends e4."
+      }
+    },
+    {
+      "puzzle_id": 1072,
+      "played_san": "Nf7",
+      "best_san": "Be2",
+      "student": "Your move Nf7 was bad because the knight lands on a square where Black’s king can simply capture it for free, losing the knight for nothing. Stockfish’s Be2 instead develops the bishop to a safe square where it is defended twice and attacks Black’s queen, keeping your material intact.",
+      "teacher": "Your move Nf7 was bad because the knight lands on f7 with no defender, so Black simply captures it with the king, winning a piece for nothing. Stockfish’s Be2 develops the bishop safely while keeping your position solid, avoiding any material loss.",
+      "judge": {
+        "score": 3,
+        "factual_error": true,
+        "reason": "Correctly notes Nf7 is captured by the king, but falsely claims Be2 attacks Black's queen; the tool shows Be2 defends White's queen and pawn, not attacking d8."
+      }
+    },
+    {
+      "puzzle_id": 1095,
+      "played_san": "Bg7",
+      "best_san": "Nd4",
+      "student": "Your move Bg7 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks White's queen on f3, forcing it to move and gaining time.",
+      "teacher": "Your move Bg7 was bad because it left your knight on h6 hanging, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 attacks both the queen on f3 and the pawn on c2, forcing White to retreat with Qd1.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the hanging knight on h6 and Bxh6 refutation, and Nd4 attacking the queen on f3; omits the c2 pawn fork and Qd1 detail, and 'gaining time' is a mild embellishment."
+      }
+    },
+    {
+      "puzzle_id": 1105,
+      "played_san": "Bc5",
+      "best_san": "Nd4",
+      "student": "Your move, Bc5, was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move, Nd4, instead moves that knight to safety while attacking White's queen on f3.",
+      "teacher": "Your move, Bc5, was bad because it left your knight on h6 completely undefended, allowing White to simply capture it for free with Bxh6. Stockfish's best move, Nd4, is strong because it attacks White's queen on f3 and the pawn on c2 simultaneously, forcing the queen to retreat and gaining time.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Accurate on the blunder and Bxh6 refutation, but omits that Nd4 also attacks the c2 pawn and forces the queen to retreat."
+      }
+    },
+    {
+      "puzzle_id": 1111,
+      "played_san": "Bf7",
+      "best_san": "d4",
+      "student": "Your move Bf7+ simply blunders the bishop: Black replies Kxf7, capturing it for free since f7 is defended only by the king and your bishop has no support. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and gaining space while keeping your bishop safe.",
+      "teacher": "Your Bf7+ was bad because the bishop moved to a square where it was attacked once and defended zero times, so Black simply captures it with Kxf7 and you lose the bishop for nothing. Stockfish’s d4 is best because it immediately attacks Black’s pawn on e5, opening the center and creating a concrete threat while keeping your pieces safe.",
+      "judge": {
+        "score": 4,
+        "factual_error": true,
+        "reason": "Correctly identifies Kxf7 capture and d4 attacking e5, but wrongly says f7 is defended by the king (it is attacked by the king, defended zero times)."
+      }
+    },
+    {
+      "puzzle_id": 1173,
+      "played_san": "Bc5",
+      "best_san": "Nd4",
+      "student": "Your move Bc5 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks White's queen on f3, forcing it to move and keeping your position safe.",
+      "teacher": "Your move Bc5 was bad because it left your knight on h6 hanging, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks both White's queen on f3 and the pawn on c2, creating a strong double threat.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the hanging knight on h6 and Bxh6 refutation, and Nd4 attacking the queen on f3; omits the c2 pawn double threat but no factual errors."
+      }
+    },
+    {
+      "puzzle_id": 1177,
+      "played_san": "Nf7",
+      "best_san": "Be2",
+      "student": "Your move Nf7 was bad because the knight lands on a square where Black’s king can simply capture it for free, losing the knight for nothing. Stockfish’s Be2 instead develops the bishop to a safe square where it is defended twice and attacks Black’s queen, keeping your material intact.",
+      "teacher": "Your move Nf7 was bad because the knight lands on f7 with no defenders, so Black simply captures it with the king and you lose the piece for nothing. Stockfish’s Be2 develops the bishop safely while keeping your position solid, avoiding any immediate tactical loss.",
+      "judge": {
+        "score": 3,
+        "factual_error": true,
+        "reason": "Correctly notes Nf7 loses the knight to Kxf7, but falsely claims Be2 attacks Black's queen; the board shows Be2 defends White's queen and d3 pawn, not attacking d8."
+      }
+    },
+    {
+      "puzzle_id": 1198,
+      "played_san": "Bg5",
+      "best_san": "Bxd5",
+      "student": "Your move Bg5 was bad because it ignored the undefended Black knight on d5, allowing Black to retreat it with Nde7 and keep the position roughly equal. Stockfish's best move Bxd5 simply captures that free knight, winning a piece for nothing.",
+      "teacher": "Your move, Bg5, was bad because it ignored the undefended Black knight on d5, allowing Black to save it with Nde7 and leaving you with no advantage. Stockfish’s best move, Bxd5, simply captures that undefended knight on d5, winning a piece immediately.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly identifies the undefended Black knight on d5, the Nde7 retreat, and Bxd5 winning the piece, matching the verified facts and reference."
+      }
+    },
+    {
+      "puzzle_id": 1338,
+      "played_san": "Bg7",
+      "best_san": "Nd4",
+      "student": "Your move Bg7 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks White's queen on f3, forcing it to move and gaining time.",
+      "teacher": "Your move Bg7 left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 attacks both the queen on f3 and the pawn on c2, forcing White to retreat the queen and creating immediate tactical pressure.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the undefended knight on h6 and Bxh6 refutation, and Nd4 attacking the queen on f3; omits the pawn on c2 and the Qd1 retreat detail, but no factual errors."
+      }
+    },
+    {
+      "puzzle_id": 1354,
+      "played_san": "Bf2",
+      "best_san": "Bxg1",
+      "student": "Your move Bf2+ simply blundered the bishop: after Kxf2, White captures it for free, and you gain nothing while losing a piece. Stockfish's Bxg1 instead removes the knight on g1, eliminating a defender and keeping material equal.",
+      "teacher": "Your move Bf2+ was bad because the bishop moved to a square where it was both undefended and immediately capturable, so after Kxf2 you simply lost the bishop for nothing. Stockfish's best move Bxg1 instead wins material immediately by capturing your opponent's knight on g1, leaving White with no way to recapture.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the bishop blunder as undefended and captured by Kxf2, and correctly identifies Bxg1 wins the knight; however 'keeping material equal' is inaccurate since Bxg1 actually wins material (+0.95)."
+      }
+    },
+    {
+      "puzzle_id": 1385,
+      "played_san": "Bg7",
+      "best_san": "Nd4",
+      "student": "Your move Bg7 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks White's queen on f3, forcing it to move and keeping your position safe.",
+      "teacher": "Your move Bg7 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 attacks both the queen on f3 and the pawn on c2, forcing White to retreat the queen and giving you active counterplay.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Accurate on the blunder and refutation; omits that Nd4 also attacks the c2 pawn, slightly less complete than the reference."
+      }
+    },
+    {
+      "puzzle_id": 1441,
+      "played_san": "Bc5",
+      "best_san": "Nd4",
+      "student": "Your move Bc5 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks White's queen on f3, forcing it to move and keeping your knight safe.",
+      "teacher": "Your move, Bc5, was bad because it left your knight on h6 completely undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move, Nd4, attacks both White's queen on f3 and the pawn on c2, forcing the queen to retreat and winning material.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Accurate: Bc5 leaves the h6 knight undefended and Bxh6 wins it; Nd4 attacks the queen on f3. Slightly less complete than the reference (omits the c2 pawn fork) but no factual errors."
+      }
+    },
+    {
+      "puzzle_id": 1454,
+      "played_san": "Bxf7",
+      "best_san": "Ng5",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black's king recaptures it for only a pawn, leaving you down a full piece. Stockfish's Ng5 instead attacks the f7 and h7 pawns with the knight, forcing Black to respond while keeping your bishop safe.",
+      "teacher": "Your Bxf7+ is bad because the bishop lands on f7 with no defenders, so Black simply plays Kxf7 and wins your bishop for only a pawn. Stockfish's Ng5 instead attacks both f7 and h7 with the knight, creating a real double threat that Black cannot answer by capturing the piece.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "The student correctly identifies the bishop's capture on f7 as undefended, the Kxf7 recapture losing the bishop for a pawn, and the Ng5 double attack on f7 and h7, matching the verified facts."
+      }
+    },
+    {
+      "puzzle_id": 1462,
+      "played_san": "d4",
+      "best_san": "Nec6",
+      "student": "Your move d4 was bad because it left your knight on a5 completely undefended, allowing White to capture it immediately with Qxa5. Stockfish's best move Nec6 instead moves that knight to safety while also defending your a5-knight and e5-pawn.",
+      "teacher": "Your move, d4, was bad because it left your knight on a5 completely undefended, allowing White to simply capture it with Qxa5. Stockfish's best move, Nec6, instead brings your other knight over to defend that vulnerable knight on a5, preventing the immediate loss of material.",
+      "judge": {
+        "score": 4,
+        "factual_error": true,
+        "reason": "Main tactical point (undefended a5 knight, Qxa5 refutation, Nec6 defends it) is correct, but it wrongly says Nec6 'moves that knight to safety' — Nec6 moves the e7 knight, not the a5 knight, which stays on a5."
+      }
+    },
+    {
+      "puzzle_id": 1510,
+      "played_san": "Bxf2",
+      "best_san": "Ng4",
+      "student": "Your move, Bxf2+, simply blundered the bishop: after Kxf2, White's king safely captures it, and you gain nothing for the lost piece. Stockfish's Ng4 instead develops the knight to a safe square where it attacks both f2 and h2, creating immediate threats without losing material.",
+      "teacher": "Your move Bxf2+ simply blunders the bishop to Kxf2, since the f2-square is defended once and your bishop has no support. Stockfish's Ng4 instead keeps the knight safe while attacking both the f2- and h2-pawns, creating real threats without losing material.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "The student correctly identifies Bxf2+ as a blunder losing the bishop to Kxf2, and correctly describes Ng4 as attacking the f2 and h2 pawns without losing material."
+      }
+    },
+    {
+      "puzzle_id": 1532,
+      "played_san": "Bxf7",
+      "best_san": "d4",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black recaptures with the king and you lose the bishop for only a pawn. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and gaining space while keeping your bishop safe.",
+      "teacher": "Your move Bxf7+ simply loses the bishop for nothing, because the black king can immediately recapture with Kxf7. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and challenging Black's only advanced pawn.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the bishop blunder and Kxf7 recapture, and d4 striking e5; minor extra positional claim about 'gaining space' not in the facts."
+      }
+    },
+    {
+      "puzzle_id": 1544,
+      "played_san": "Bxf7",
+      "best_san": "h3",
+      "student": "Your move Bxf7+ simply loses the bishop for only a pawn, because after Kxf7 the bishop is captured and you have gained nothing. Stockfish's h3 instead attacks the bishop on g4, forcing it to move and keeping your material equal.",
+      "teacher": "Your move Bxf7+ was bad because Black simply replies Kxf7, capturing your bishop for only a pawn, and your attack has no follow-up. Stockfish's h3 is best because it immediately attacks the bishop on g4, forcing it to either retreat or trade itself for your knight.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states Bxf7+ loses the bishop for a pawn via Kxf7, and that h3 attacks the g4 bishop; no invented tactics or wrong piece/color claims."
+      }
+    },
+    {
+      "puzzle_id": 1577,
+      "played_san": "Bg7",
+      "best_san": "Nd4",
+      "student": "Your move Bg7 was bad because it left your knight on h6 undefended, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks White's queen on f3, forcing it to move and gaining time.",
+      "teacher": "Your move Bg7 was bad because it left your knight on h6 hanging, allowing White to capture it immediately with Bxh6. Stockfish's best move Nd4 instead attacks both the c2-pawn and White's queen on f3, creating a double threat that forces White to retreat the queen.",
+      "judge": {
+        "score": 4,
+        "factual_error": false,
+        "reason": "Correctly identifies the hanging knight on h6 and Bxh6 refutation, and Nd4 attacking the queen; omits the c2-pawn double threat mentioned in the reference, making it slightly less complete."
+      }
+    },
+    {
+      "puzzle_id": 1652,
+      "played_san": "Bxf7",
+      "best_san": "d4",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black's king recaptures it for only a pawn, leaving you down a full piece. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and allowing your knight to recapture on d4, keeping material equal.",
+      "teacher": "Your Bxf7+ simply loses the bishop to Kxf7, since the f7-square is defended by Black's king and you gain only a pawn for a piece. Stockfish's d4 instead strikes at Black's e5-pawn while opening the center, and after exd4 Nxd4 White recaptures cleanly with a safe, active knight.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states the bishop is lost to Kxf7 for only a pawn, and accurately describes d4 attacking e5 with Nxd4 recapture; no invented tactics or wrong piece/color claims."
+      }
+    },
+    {
+      "puzzle_id": 1653,
+      "played_san": "Bxf7",
+      "best_san": "d3",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black recaptures with the king and you lose the bishop for only a pawn. Stockfish's d3 instead solidifies your center by defending your bishop on c4 and pawn on e4, keeping your position safe.",
+      "teacher": "Your move, Bxf7+, simply gives away the bishop for a pawn because Black can reply Kxf7 and capture it, leaving you down material with no real compensation. Stockfish's d3 is better because it safely supports your e4-pawn and bishop on c4, keeping your center solid without risking any pieces.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states Bxf7+ loses the bishop to Kxf7 for only a pawn, and that d3 defends the c4 bishop and e4 pawn, matching the verified facts."
+      }
+    },
+    {
+      "puzzle_id": 1655,
+      "played_san": "Bxf7",
+      "best_san": "Bb3",
+      "student": "Your move Bxf7+ was bad because the bishop lands on f7 with no defenders, so Black simply captures it with the king and you lose the piece for only a pawn. Stockfish's Bb3 instead retreats the bishop to a safe square where it attacks the f7 pawn while keeping your material intact.",
+      "teacher": "Your Bxf7+ simply loses the bishop to Kxf7, as the f7-square is defended by Black's king and your piece has no support. Stockfish's Bb3 retreats the bishop to safety while keeping pressure on the f7-pawn, maintaining a solid position.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states the bishop on f7 is undefended and lost to Kxf7 for a pawn, and that Bb3 retreats safely while attacking f7."
+      }
+    },
+    {
+      "puzzle_id": 1661,
+      "played_san": "Bxf2",
+      "best_san": "d6",
+      "student": "Your move, Bxf2+, simply blundered the bishop: after Kxf2, White captures it for only a pawn, and you have no follow-up threat. Stockfish's d6 instead solidifies your center by defending your bishop on c5 and pawn on e5, keeping your position safe.",
+      "teacher": "Your move Bxf2+ simply loses the bishop for nothing, because after Kxf2 the king safely recaptures it and you have no follow-up threat. Stockfish’s d6 is better because it defends your e5-pawn and your c5-bishop, keeping your center solid without giving away material.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states the bishop is lost to Kxf2 for a pawn with no follow-up, and that d6 defends the c5 bishop and e5 pawn, matching the verified facts."
+      }
+    },
+    {
+      "puzzle_id": 1715,
+      "played_san": "Bxf7",
+      "best_san": "d4",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black's king safely recaptures it, and you have gained nothing while losing a piece. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and allowing your knight to recapture on d4, keeping material equal.",
+      "teacher": "Your Bxf7+ simply loses the bishop for only a pawn after Kxf7, since the f7-square is defended by the king and your bishop has no escape. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and allowing your knight to recapture on d4 after exd4.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Accurately states Bxf7+ loses the bishop to Kxf7 for only a pawn, and correctly describes d4 attacking e5 with Nxd4 recapture after exd4."
+      }
+    },
+    {
+      "puzzle_id": 1721,
+      "played_san": "Bxd5",
+      "best_san": "a4",
+      "student": "Your move Bxd5 was bad because the bishop lands on a square where it is attacked once and defended zero times, so Black simply captures it with the queen and you lose the piece for only a pawn. Stockfish's a4 instead attacks the knight on b5, forcing it to move and keeping your material safe.",
+      "teacher": "Your Bxd5 simply blunders the bishop: after Black replies Qxd5, the queen recaptures it for free because d5 was defended only once and not at all by you. Stockfish's a4 attacks the knight on b5, forcing it to move or be captured, which keeps your position safe while gaining time.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states d5 is attacked once and undefended, Qxd5 wins the bishop for a pawn, and a4 attacks the b5 knight forcing it to move."
+      }
+    },
+    {
+      "puzzle_id": 1743,
+      "played_san": "Bxf7",
+      "best_san": "d4",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black's king safely recaptures it, and you have gained nothing while losing a piece. Stockfish's d4 instead strikes at Black's e5-pawn, opening the center and allowing your knight to recapture on d4, keeping material equal.",
+      "teacher": "Your Bxf7+ was bad because the bishop lands on f7 with no defenders, so Black simply plays Kxf7 and wins your bishop for only a pawn. Stockfish's d4 is best because it directly challenges Black's e5-pawn, and after exd4 Nxd4 White recaptures cleanly while developing the knight to a strong central square.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states the bishop is undefended and lost to Kxf7 for a pawn, and that d4 challenges e5 with Nxd4 recapture; no invented tactics."
+      }
+    },
+    {
+      "puzzle_id": 1779,
+      "played_san": "Nxe4",
+      "best_san": "d5",
+      "student": "Your move, Nxe4, was bad because the knight lands on a square where it is attacked once and defended zero times, so White simply captures it with the rook and you lose the knight for only a pawn. Stockfish's best move, d5, instead attacks the e4-pawn with a pawn that is well defended, forcing White to respond while keeping your material intact.",
+      "teacher": "Your move, Nxe4, was bad because the knight on e4 had no defenders, so White simply captured it with Rxe4 and you lost a knight for only a pawn. Stockfish's best move, d5, instead attacks White's e4-pawn while keeping your own pieces safe, challenging White's center without hanging material.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Accurately states the knight on e4 is attacked once and undefended, gets captured by Rxe4 losing a knight for a pawn, and that d5 attacks the e4-pawn with a well-defended pawn; no invented claims."
+      }
+    },
+    {
+      "puzzle_id": 1796,
+      "played_san": "Bxf7",
+      "best_san": "d3",
+      "student": "Your move Bxf7+ simply blunders the bishop: after Kxf7, Black recaptures with the king and you lose the bishop for only a pawn. Stockfish's d3 instead solidifies your center by defending your bishop on c4 and pawn on e4, keeping your position safe.",
+      "teacher": "Your Bxf7+ simply loses the bishop to Kxf7, since the f7-square is defended by Black's king and you gain only a pawn for a piece. Stockfish's d3 is best because it safely supports your e4-pawn and bishop on c4, keeping your center solid without giving away material.",
+      "judge": {
+        "score": 5,
+        "factual_error": false,
+        "reason": "Correctly states the bishop is lost to Kxf7 for only a pawn, and that d3 defends the c4 bishop and e4 pawn, matching the verified facts and reference."
+      }
+    }
+  ]
+}
