@@ -1,5 +1,7 @@
 # ♟️ Your Games. Your Mistakes. Your AI Chess Coach.
 
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
+
 Turn your past chess games into personalized lessons, practice your mistakes, and ask an AI coach to explain what went wrong.
 
 Run your own chess coach locally, without requiring a cloud AI subscription for offline use.
@@ -175,4 +177,6 @@ chess-coach-serve
 
 Issues and pull requests are welcome! If you experiment with larger models, new reward checks, or held-out benchmarks, feel free to share your findings.
 
-*License note: No `LICENSE` file has been added to this repository yet.*
+- **Copyright:** `Copyright (c) 2026 Ori Tal`
+- **Source Code License:** [`GPL-3.0-only`](LICENSE) (applies to the original software source code in this repository).
+- **Third-Party Notices & Boundaries:** See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Pre-trained model weights (e.g., `Qwen/Qwen3.5-2B`), user/public training datasets, teacher-generated outputs, and external tools (`Stockfish`, `python-chess`) remain governed by their own respective licenses and terms.

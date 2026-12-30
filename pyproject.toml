@@ -7,6 +7,10 @@ name = "chess-coach-distill"
 version = "0.1.0"
 description = "Turn your PGN chess game history into an offline, tool-grounded AI chess coach."
 readme = "README.md"
+license = { text = "GPL-3.0-only" }
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+]
 requires-python = ">=3.10"
 dependencies = [
     "python-chess>=1.10",
