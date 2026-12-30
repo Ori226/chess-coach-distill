@@ -57,22 +57,24 @@ uv venv && source .venv/bin/activate
 uv pip install -e .
 # Or: pip install -e .
 
-# Extract blunders from your PGN file -> puzzles.json
-chess-coach-analyze --pgn path/to/your_games.pgn --limit 100 --max-move-num 15
+# Option A: Try the built-in synthetic demo immediately (no PGN or Stockfish run needed)
+chess-coach-build-trainer --puzzles examples/demo_puzzles.json
+chess-coach-serve
 
-# Build trainer.html and start the local server (open http://127.0.0.1:8765)
+# Option B: Analyze your own PGN file (or examples/demo.pgn) with Stockfish -> puzzles.json
+chess-coach-analyze --pgn path/to/your_games.pgn --limit 100 --max-move-num 15
 chess-coach-build-trainer
 chess-coach-serve
 ```
 
-*(Tip: you can also download public Chess.com games directly with `chess-coach-download YOUR_USERNAME`.)*
+*(By default `chess-coach-serve` binds to `127.0.0.1` for local-only security. Pass `--host 0.0.0.0` if you want to open it from a phone over your trusted LAN/Tailscale, keeping in mind that LAN mode has no authentication. You can also download public Chess.com games with `chess-coach-download YOUR_USERNAME`.)*
 
 ### 2. I want to chat with an AI coach
 
 Once `chess-coach-serve` is running, open **AI Settings** in the web UI and pick a backend:
 - **Local Ollama (no API key):** Install [Ollama](https://ollama.com/), pull a model (e.g., `ollama pull qwen3.5:9b`), and select **Local Ollama** in the UI.
 - **Local fine-tuned adapter:** If you train your own adapter (next section), `chess-coach-serve` automatically detects it via `LOCAL_LORA_CANDIDATES` in `src/chess_coach/serve_trainer.py`. *(Note: pre-trained adapter weights are not bundled in this repository.)*
-- **Optional cloud API:** Add `OPENROUTER_API_KEY` or `GEMINI_API_KEY` to a local `.env` file, or paste a Gemini key in the UI settings.
+- **Optional cloud API:** Copy [`.env.example`](.env.example) to `.env` (`cp .env.example .env`) and add `OPENROUTER_API_KEY` or `GEMINI_API_KEY`, or paste a Gemini key in the UI settings.
 
 ### 3. I want to train my own AI coach (12GB GPU)
 

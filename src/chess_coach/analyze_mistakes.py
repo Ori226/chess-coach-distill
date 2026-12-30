@@ -72,8 +72,22 @@ def analyze_games(
     max_move_num: int = 0,
     per_game: int = 0,
 ) -> None:
+    if not pgn_path.exists():
+        raise SystemExit(
+            f"Error: PGN file not found: {pgn_path}\n"
+            "Pass --pgn path/to/your_games.pgn or download games first with chess-coach-download."
+        )
+    if not sf_path.exists():
+        raise SystemExit(
+            f"Error: Stockfish binary not found at: {sf_path}\n"
+            "Install Stockfish (e.g., `sudo apt install stockfish` or `brew install stockfish`) "
+            "or pass --stockfish /path/to/stockfish."
+        )
+
     username_lower = username.lower()
     games = load_recent_games(pgn_path, limit)
+    if not games:
+        raise SystemExit(f"Error: No valid chess games found in PGN file: {pgn_path}")
     print(f"Loaded {len(games)} recent games for analysis (depth={depth})...")
 
     phase_stats = {
@@ -96,24 +110,30 @@ def analyze_games(
             white_name = game.headers.get("White", "").lower()
             black_name = game.headers.get("Black", "").lower()
             if white_name == username_lower:
-                user_color = chess.WHITE
+                target_colors = {chess.WHITE}
             elif black_name == username_lower:
-                user_color = chess.BLACK
+                target_colors = {chess.BLACK}
+            elif username_lower == "player":
+                # Generic PGN without --username specified: analyze both sides
+                target_colors = {chess.WHITE, chess.BLACK}
             else:
                 continue
 
-            color_key = "white" if user_color == chess.WHITE else "black"
+            primary_color = next(iter(target_colors))
+            color_key = "white" if primary_color == chess.WHITE else "black"
             raw_result = game.headers.get("Result", "")
-            if raw_result == "1-0":
-                user_game_result = "win" if user_color == chess.WHITE else "loss"
+            if len(target_colors) == 2:
+                user_game_result = "unknown"
+            elif raw_result == "1-0":
+                user_game_result = "win" if primary_color == chess.WHITE else "loss"
             elif raw_result == "0-1":
-                user_game_result = "loss" if user_color == chess.WHITE else "win"
+                user_game_result = "loss" if primary_color == chess.WHITE else "win"
             elif raw_result == "1/2-1/2":
                 user_game_result = "draw"
             else:
                 user_game_result = "unknown"
 
-            opponent = game.headers.get("Black" if user_color == chess.WHITE else "White", "?")
+            opponent = game.headers.get("Black" if primary_color == chess.WHITE else "White", "?")
             date_str = game.headers.get("Date", "?")
             eco = game.headers.get("ECO", "?")
             url = game.headers.get("Link", "")
@@ -129,9 +149,10 @@ def analyze_games(
                     break
                 fen_before = board.fen()
 
-                if turn == user_color:
+                if turn in target_colors:
+                    turn_color_key = "white" if turn == chess.WHITE else "black"
                     best_move = prev_info.get("pv", [None])[0]
-                    eval_before = score_to_cp(prev_info["score"], user_color)
+                    eval_before = score_to_cp(prev_info["score"], turn)
                     played_san = board.san(move)
 
                     board.push(move)
@@ -143,21 +164,21 @@ def analyze_games(
                         after_info = prev_info
                     else:
                         after_info = engine.analyse(board, search_limit)
-                        eval_after = score_to_cp(after_info["score"], user_color)
+                        eval_after = score_to_cp(after_info["score"], turn)
 
                     cpl = max(0, eval_before - eval_after)
                     phase = game_phase(move_num)
 
                     phase_stats[phase]["moves"] += 1
                     phase_stats[phase]["total_cpl"] += cpl
-                    color_stats[color_key]["moves"] += 1
-                    color_stats[color_key]["total_cpl"] += cpl
+                    color_stats[turn_color_key]["moves"] += 1
+                    color_stats[turn_color_key]["total_cpl"] += cpl
 
                     if 100 <= cpl < 200:
                         phase_stats[phase]["mistakes"] += 1
                     elif cpl >= 200:
                         phase_stats[phase]["blunders"] += 1
-                        color_stats[color_key]["blunders"] += 1
+                        color_stats[turn_color_key]["blunders"] += 1
 
                     # Keep instructive puzzles: position wasn't already hopeless before blunder
                     if (

@@ -1,0 +1,32 @@
+[Event "Demo Game 1: Defending f7"]
+[Site "Synthetic Demo"]
+[Date "2026.01.01"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "1-0"]
+[ECO "C20"]
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0
+
+[Event "Demo Game 2: Hanging Knight"]
+[Site "Synthetic Demo"]
+[Date "2026.01.02"]
+[Round "2"]
+[White "Player A"]
+[Black "Player B"]
+[Result "0-1"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Ne5 Qd6 6. Qf3 Qxe5+ 0-1
+
+[Event "Demo Game 3: Back-Rank & Pin"]
+[Site "Synthetic Demo"]
+[Date "2026.01.03"]
+[Round "3"]
+[White "Player A"]
+[Black "Player B"]
+[Result "1-0"]
+[ECO "C50"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 d6 5. Nc3 Nf6 6. Bg5 h6 7. Bh4 g5 8. Nxg5 hxg5 9. Bxg5 Rg8 10. h4 Bg4 11. Qxg4 Nxg4 12. Bxd8 1-0

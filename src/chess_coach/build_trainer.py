@@ -365,10 +365,10 @@ function showPvBox(p) {
   const box = document.getElementById("pvBox");
   const lines = [];
   if (p.best_pv_san) {
-    lines.push(`<div><b>Best line (Stockfish):</b> <span class="pv-line">${p.best_pv_san}</span></div>`);
+    lines.push(`<div><b>Best line (Stockfish):</b> <span class="pv-line">${escapeHtml(p.best_pv_san)}</span></div>`);
   }
   if (p.refutation_pv_san) {
-    lines.push(`<div><b>Refutation after ${p.played_san}:</b> <span class="pv-line">${p.refutation_pv_san}</span></div>`);
+    lines.push(`<div><b>Refutation after ${escapeHtml(p.played_san)}:</b> <span class="pv-line">${escapeHtml(p.refutation_pv_san)}</span></div>`);
   }
   if (lines.length) {
     box.innerHTML = lines.join("");
@@ -409,6 +409,13 @@ function clearFeedback() {
 }
 
 function render() {
+  if (!filtered.length) {
+    document.getElementById("scoreBadge").textContent = "Solved: 0 / 0";
+    document.getElementById("turnBanner").textContent = "No blunder puzzles found in puzzles.json.";
+    document.getElementById("metaRow").innerHTML = "";
+    document.getElementById("board").innerHTML = "";
+    return;
+  }
   const p = filtered[currentIdx];
   if (!p) return;
   const flip = p.turn === "black";
@@ -419,13 +426,14 @@ function render() {
   document.getElementById("turnBanner").textContent =
     `Puzzle ${currentIdx + 1} of ${filtered.length} — ${p.turn === "white" ? "White" : "Black"} to move (move ${p.move_number})`;
   document.getElementById("metaRow").innerHTML = `
-    <span class="badge">Result: ${RESULT_EN[p.game_result] || p.game_result}</span>
-    <span class="badge">Phase: ${PHASE_EN[p.phase] || p.phase}</span>
-    <span class="badge">Opponent: ${p.opponent}</span>
-    <span class="badge">ECO: ${p.eco}</span>
+    <span class="badge">Result: ${escapeHtml(RESULT_EN[p.game_result] || p.game_result || "unknown")}</span>
+    <span class="badge">Phase: ${escapeHtml(PHASE_EN[p.phase] || p.phase || "unknown")}</span>
+    <span class="badge">Opponent: ${escapeHtml(p.opponent || "Unknown")}</span>
+    <span class="badge">ECO: ${escapeHtml(p.eco || "?")}</span>
   `;
-  document.getElementById("gameLinkRow").innerHTML = p.url
-    ? `<a href="${p.url}" target="_blank" rel="noopener">Open original game ↗</a>`
+  const safeUrl = (p.url && /^https?:\/\//i.test(p.url)) ? p.url : "";
+  document.getElementById("gameLinkRow").innerHTML = safeUrl
+    ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Open original game ↗</a>`
     : "";
 
   const boardEl = document.getElementById("board");
@@ -782,10 +790,22 @@ refreshDatasetBadge();
 
 
 def main() -> None:
-    data = json.loads(PUZZLES_JSON.read_text(encoding="utf-8"))
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Build standalone trainer.html from puzzles.json.")
+    parser.add_argument("--puzzles", type=Path, default=PUZZLES_JSON, help="Path to puzzles.json")
+    parser.add_argument("--out", type=Path, default=TRAINER_HTML, help="Output HTML file path")
+    args = parser.parse_args()
+
+    if not args.puzzles.exists():
+        raise SystemExit(
+            f"Error: Puzzle file not found: {args.puzzles}\n"
+            "Run `chess-coach-analyze --pgn path/to/games.pgn` first (or use `--puzzles examples/demo_puzzles.json`)."
+        )
+    data = json.loads(args.puzzles.read_text(encoding="utf-8"))
     html = HTML_TEMPLATE.replace("__PUZZLES_DATA__", json.dumps(data, ensure_ascii=False))
-    TRAINER_HTML.write_text(html, encoding="utf-8")
-    print(f"Built {TRAINER_HTML} with {len(data.get('puzzles', []))} puzzles.")
+    args.out.write_text(html, encoding="utf-8")
+    print(f"Built {args.out} with {len(data.get('puzzles', []))} puzzles.")
 
 
 if __name__ == "__main__":

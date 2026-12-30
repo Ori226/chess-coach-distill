@@ -124,15 +124,21 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        parsed_path = urllib.parse.urlsplit(self.path).path
+        # Security: block dotfiles (.env, .git, etc.) and path traversal
+        parts = [p for p in parsed_path.split("/") if p]
+        if any(p.startswith(".") or p == ".." for p in parts):
+            self.send_error(403, "Forbidden")
+            return
+        if parsed_path in ("/", "/index.html"):
             self.path = "/trainer.html"
-        elif self.path == "/api/dataset/stats":
+        elif parsed_path == "/api/dataset/stats":
             count = 0
             if DATASET_FILE.exists():
                 count = sum(1 for _ in DATASET_FILE.open(encoding="utf-8"))
             self._send_json(200, {"collected_examples": count})
             return
-        elif self.path == "/api/local/status":
+        elif parsed_path == "/api/local/status":
             lora_dir = _find_local_lora()
             self._send_json(
                 200,
@@ -144,10 +150,20 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
                 },
             )
             return
+        elif parsed_path not in ("/trainer.html",) and not parsed_path.endswith((".js", ".css", ".png", ".wasm", ".gguf")):
+            self.send_error(404, "Not Found")
+            return
         super().do_GET()
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length", "0"))
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self._send_json(400, {"error": "Invalid Content-Length header"})
+            return
+        if length < 0 or length > 1_048_576:
+            self._send_json(413, {"error": "Request body too large"})
+            return
         body = self.rfile.read(length)
 
         if self.path == "/api/local/chat":
@@ -365,18 +381,21 @@ def main() -> None:
     import argparse
 
     parser = argparse.ArgumentParser(description="Serve trainer.html with local/cloud AI coach endpoints.")
+    parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1; pass 0.0.0.0 for LAN/mobile)")
     parser.add_argument("--port", type=int, default=PORT, help=f"HTTP port (default: {PORT})")
     args = parser.parse_args()
 
-    server = http.server.ThreadingHTTPServer(("0.0.0.0", args.port), TrainerHandler)
-    lan_ip = get_lan_ip()
-    ts_ip = get_tailscale_ip()
+    server = http.server.ThreadingHTTPServer((args.host, args.port), TrainerHandler)
     has_key = bool(get_gemini_key())
-    print(f"Serving trainer (GEMINI_API_KEY loaded: {has_key}):")
+    print(f"Serving trainer on {args.host}:{args.port} (GEMINI_API_KEY loaded: {has_key}):")
     print(f"  Local:     http://127.0.0.1:{args.port}/")
-    print(f"  LAN:       http://{lan_ip}:{args.port}/")
-    if ts_ip:
-        print(f"  Tailscale: http://{ts_ip}:{args.port}/")
+    if args.host == "0.0.0.0":
+        lan_ip = get_lan_ip()
+        ts_ip = get_tailscale_ip()
+        print(f"  LAN:       http://{lan_ip}:{args.port}/")
+        if ts_ip:
+            print(f"  Tailscale: http://{ts_ip}:{args.port}/")
+        print("  Warning:   LAN binding exposes the server without authentication on your local network.")
     print(f"  Dataset:   {DATASET_FILE}")
     server.serve_forever()
 

@@ -1,5 +1,6 @@
 # Personal data & generated artifacts
 *.pgn
+!examples/demo.pgn
 *.csv
 *.jsonl
 puzzles.json
