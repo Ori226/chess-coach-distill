@@ -505,7 +505,7 @@ function onSquareClick(r, c, name) {
       state.streak += 1;
       saveState();
     }
-    setFeedback("ok", `Correct! The best move is <b>${p.best_san}</b>.<br>In the game you played <b>${p.played_san}</b> (a loss of ${(p.cp_loss/100).toFixed(1)} pawns).`);
+    setFeedback("ok", `Correct! The best move is <b>${escapeHtml(p.best_san)}</b>.<br>In the game you played <b>${escapeHtml(p.played_san)}</b> (a loss of ${(p.cp_loss/100).toFixed(1)} pawns).`);
     showPvBox(p);
     renderGeminiCache(p);
     render();
@@ -513,7 +513,7 @@ function onSquareClick(r, c, name) {
     state.streak = 0;
     saveState();
     selectedSq = null;
-    setFeedback("err", `That is the exact blunder you played in the game (<b>${p.played_san}</b>, losing ${(p.cp_loss/100).toFixed(1)} pawns). Try another move!`);
+    setFeedback("err", `That is the exact blunder you played in the game (<b>${escapeHtml(p.played_san)}</b>, losing ${(p.cp_loss/100).toFixed(1)} pawns). Try another move!`);
     showPvBox(p);
     renderGeminiCache(p);
     render();
@@ -521,7 +521,7 @@ function onSquareClick(r, c, name) {
     state.streak = 0;
     saveState();
     selectedSq = null;
-    setFeedback("err", `Not the best move (${attemptUci}). Try again or click "Hint".`);
+    setFeedback("err", `Not the best move (${escapeHtml(attemptUci)}). Try again or click "Hint".`);
     render();
   }
 }
@@ -739,7 +739,7 @@ document.getElementById("resetBtn").addEventListener("click", () => loadPuzzle(c
 document.getElementById("hintBtn").addEventListener("click", () => {
   const p = filtered[currentIdx];
   hintSq = p.best_uci.slice(0, 2);
-  setFeedback("info", `Hint: Move the piece on <b>${hintSq}</b>.`);
+  setFeedback("info", `Hint: Move the piece on <b>${escapeHtml(hintSq)}</b>.`);
   render();
 });
 document.getElementById("showBtn").addEventListener("click", () => {
@@ -747,7 +747,7 @@ document.getElementById("showBtn").addEventListener("click", () => {
   state.streak = 0;
   saveState();
   hintSq = p.best_uci.slice(0, 2);
-  setFeedback("info", `Solution: <b>${p.best_san}</b> (${p.best_uci}).<br>In the game you played <b>${p.played_san}</b> (a loss of ${(p.cp_loss/100).toFixed(1)} pawns).`);
+  setFeedback("info", `Solution: <b>${escapeHtml(p.best_san)}</b> (${escapeHtml(p.best_uci)}).<br>In the game you played <b>${escapeHtml(p.played_san)}</b> (a loss of ${(p.cp_loss/100).toFixed(1)} pawns).`);
   showPvBox(p);
   renderGeminiCache(p);
   render();

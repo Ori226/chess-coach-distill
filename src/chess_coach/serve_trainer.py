@@ -22,6 +22,12 @@ ENV_FILE = Path.cwd() / ".env"
 DATASET_FILE = BASE_DIR / "dataset" / "collected_examples.jsonl"
 OLLAMA_BASE = "http://127.0.0.1:11434"
 PORT = 8765
+ALLOWED_STATIC_FILES = {
+    "/": "trainer.html",
+    "/index.html": "trainer.html",
+    "/trainer.html": "trainer.html",
+}
+ALLOWED_GEMINI_MODEL_RE = __import__("re").compile(r"^[A-Za-z0-9._:-]+$")
 LOCAL_BASE_MODEL = "Qwen/Qwen3.5-2B"
 LOCAL_LORA_CANDIDATES = [
     BASE_DIR / "chess_qwen35_2b_en_tools_v2_lora",
@@ -112,50 +118,112 @@ def log_example(record: dict) -> None:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-class TrainerHandler(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(BASE_DIR), **kwargs)
+class TrainerHandler(http.server.BaseHTTPRequestHandler):
+    base_dir: Path = BASE_DIR
 
     def _send_json(self, status: int, payload: dict | bytes) -> None:
         raw = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(raw)
 
-    def do_GET(self):
-        parsed_path = urllib.parse.urlsplit(self.path).path
-        # Security: block dotfiles (.env, .git, etc.) and path traversal
-        parts = [p for p in parsed_path.split("/") if p]
+    def _is_same_origin(self) -> bool:
+        origin = self.headers.get("Origin")
+        if not origin:
+            return True
+        parsed_origin = urllib.parse.urlsplit(origin)
+        origin_host = (parsed_origin.hostname or "").lower()
+        host_header = (self.headers.get("Host") or "").split(":", 1)[0].lower()
+        if not origin_host:
+            return False
+        local_aliases = {"127.0.0.1", "localhost", "::1"}
+        if origin_host in local_aliases and host_header in local_aliases:
+            return True
+        return origin_host == host_header
+
+    def _handle_read(self, send_body: bool) -> None:
+        raw_path = urllib.parse.urlsplit(self.path).path
+        decoded_path = urllib.parse.unquote(raw_path)
+
+        # Reject NUL bytes, backslashes, traversal, or dotfiles anywhere in path
+        if "\x00" in decoded_path or "\\" in decoded_path:
+            self.send_error(400, "Bad Request")
+            return
+        parts = [p for p in decoded_path.split("/") if p]
         if any(p.startswith(".") or p == ".." for p in parts):
             self.send_error(403, "Forbidden")
             return
-        if parsed_path in ("/", "/index.html"):
-            self.path = "/trainer.html"
-        elif parsed_path == "/api/dataset/stats":
+
+        if decoded_path == "/api/dataset/stats":
             count = 0
             if DATASET_FILE.exists():
                 count = sum(1 for _ in DATASET_FILE.open(encoding="utf-8"))
-            self._send_json(200, {"collected_examples": count})
+            raw = json.dumps({"collected_examples": count}, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(raw)
             return
-        elif parsed_path == "/api/local/status":
+
+        if decoded_path == "/api/local/status":
             lora_dir = _find_local_lora()
-            self._send_json(
-                200,
+            raw = json.dumps(
                 {
                     "available": lora_dir is not None,
                     "loaded": _LOCAL_STATE["model"] is not None,
                     "adapter": lora_dir.name if lora_dir else None,
                     "base_model": LOCAL_BASE_MODEL,
                 },
-            )
+                ensure_ascii=False,
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(raw)
             return
-        elif parsed_path not in ("/trainer.html",) and not parsed_path.endswith((".js", ".css", ".png", ".wasm", ".gguf")):
+
+        rel_target = ALLOWED_STATIC_FILES.get(decoded_path)
+        if not rel_target:
             self.send_error(404, "Not Found")
             return
-        super().do_GET()
+
+        root_resolved = self.base_dir.resolve()
+        candidate = self.base_dir / rel_target
+        resolved = candidate.resolve()
+        if not resolved.is_relative_to(root_resolved):
+            self.send_error(403, "Forbidden")
+            return
+        if not resolved.is_file():
+            self.send_error(404, "Not Found")
+            return
+
+        data = resolved.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        if send_body:
+            self.wfile.write(data)
+
+    def do_GET(self):
+        self._handle_read(send_body=True)
+
+    def do_HEAD(self):
+        self._handle_read(send_body=False)
 
     def do_POST(self):
+        if not self._is_same_origin():
+            self._send_json(403, {"error": "Cross-origin POST requests are forbidden"})
+            return
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -165,6 +233,14 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(413, {"error": "Request body too large"})
             return
         body = self.rfile.read(length)
+        try:
+            parsed_body = json.loads(body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send_json(400, {"error": "Invalid JSON payload"})
+            return
+        if not isinstance(parsed_body, dict):
+            self._send_json(400, {"error": "JSON payload must be an object"})
+            return
 
         if self.path == "/api/local/chat":
             try:
@@ -201,8 +277,8 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
                 gen_ids = out[0][inputs["input_ids"].shape[1] :]
                 reply = tok.decode(gen_ids, skip_special_tokens=True).strip()
                 self._send_json(200, {"reply": reply, "adapter": adapter_name, "tools_used": bool(tool_ctx)})
-            except Exception as err:
-                self._send_json(502, {"error": str(err)})
+            except Exception:
+                self._send_json(502, {"error": "Upstream Gemini request failed"})
             return
 
         if self.path == "/api/ollama/chat":
@@ -232,8 +308,8 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
             try:
                 with urllib.request.urlopen(req, timeout=120) as resp:
                     self._send_json(resp.status, resp.read())
-            except Exception as err:
-                self._send_json(502, {"error": str(err)})
+            except Exception:
+                self._send_json(502, {"error": "Upstream Gemini request failed"})
             return
 
         if self.path == "/api/openrouter/chat":
@@ -288,8 +364,8 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
             except urllib.error.HTTPError as err:
                 err_body = err.read().decode("utf-8", errors="replace")
                 self._send_json(err.code, {"error": err_body})
-            except Exception as err:
-                self._send_json(502, {"error": str(err)})
+            except Exception:
+                self._send_json(502, {"error": "Upstream Gemini request failed"})
             return
 
         if self.path == "/api/gemini/chat":
@@ -298,8 +374,11 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(500, {"error": "GEMINI_API_KEY not found in .env"})
                 return
             try:
-                payload = json.loads(body.decode("utf-8"))
+                payload = parsed_body
                 model = payload.get("model", "gemini-3.5-flash-lite")
+                if not isinstance(model, str) or not ALLOWED_GEMINI_MODEL_RE.match(model):
+                    self._send_json(400, {"error": "Invalid model identifier"})
+                    return
                 system_text = payload.get("system", "")
                 contents = payload.get("contents", [])
                 puzzle_meta = payload.get("puzzle_meta", {})
@@ -353,8 +432,8 @@ class TrainerHandler(http.server.SimpleHTTPRequestHandler):
             except urllib.error.HTTPError as err:
                 err_body = err.read().decode("utf-8", errors="replace")
                 self._send_json(err.code, {"error": err_body})
-            except Exception as err:
-                self._send_json(502, {"error": str(err)})
+            except Exception:
+                self._send_json(502, {"error": "Upstream Gemini request failed"})
             return
 
         self.send_error(404)

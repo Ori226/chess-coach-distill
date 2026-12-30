@@ -105,8 +105,7 @@ def test_server_blocks_dotfiles_and_serves_status(tmp_path: Path) -> None:
     (tmp_path / "trainer.html").write_text("<html><body>Demo Trainer</body></html>", encoding="utf-8")
 
     class _TestHandler(TrainerHandler):
-        def __init__(self, *args, **kwargs):
-            http.server.SimpleHTTPRequestHandler.__init__(self, *args, directory=str(tmp_path), **kwargs)
+        base_dir = tmp_path
 
         def log_message(self, format, *args):  # noqa: A002
             pass
