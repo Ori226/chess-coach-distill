@@ -1,0 +1,15 @@
+# Personal data & generated artifacts
+*.pgn
+*.csv
+*.jsonl
+puzzles.json
+trainer.html
+json/
+dataset*/
+bin/
+*lora*/
+__pycache__/
+*.pyc
+.env
+.venv/
+*.egg-info/

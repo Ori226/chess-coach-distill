@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chess-coach-distill"
+version = "0.1.0"
+description = "Turn your Chess.com game history into an offline, tool-grounded AI chess coach."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-chess>=1.10",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.2",
+    "transformers>=4.45",
+    "peft>=0.13",
+    "bitsandbytes>=0.44",
+    "accelerate>=0.34",
+]
+
+[project.scripts]
+chess-coach-download = "chess_coach.download_games:main"
+chess-coach-analyze = "chess_coach.analyze_mistakes:main"
+chess-coach-build-trainer = "chess_coach.build_trainer:main"
+chess-coach-serve = "chess_coach.serve_trainer:main"
+chess-coach-distill = "chess_coach.build_distill_dataset:main"
+chess-coach-train = "chess_coach.train_qwen_qlora:main"
+chess-coach-eval = "chess_coach.eval_llm_judge:main"
+chess-coach-export-gguf = "chess_coach.export_gguf:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chess_coach"]
