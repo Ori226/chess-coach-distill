@@ -14,11 +14,11 @@ Built with free chess tools (`Stockfish` + `python-chess`) and a small language 
 
 ### 💬 Example Conversation
 
-Here is an unedited response from **`Qwen/Qwen3.5-2B` + `GRPO v8`** on a real opening blunder (`3...Nf6??` allowing `4. Qxf7#`), taken verbatim from [`evaluations/eval_grpo_v8.json`](evaluations/eval_grpo_v8.json) (Example #1, Judge score `5/5`, `0` factual errors):
+Here is an unedited response from **`Qwen/Qwen3.5-2B` + `GRPO v8`** on a real tactical blunder (`8...Nxg3??` missing `8...Qxg3#`), taken verbatim from [`evaluations/eval_grpo_v8.json`](evaluations/eval_grpo_v8.json) (Example #6, independently verified against the board with `python-chess`):
 
 > **You:** Explain simply why the move I played was bad, and what the idea behind Stockfish's best move is.
 >
-> **AI Coach (`Qwen/Qwen3.5-2B` + `GRPO v8`):** Your move Nf6 was bad because it left the f7-pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move g6 attacks the queen on h5, forcing it to retreat and preventing the mate.
+> **AI Coach (`Qwen/Qwen3.5-2B` + `GRPO v8`):** Your move, Nxg3, was bad because it only won a pawn while leaving your queen on h4 vulnerable to the immediate reply Nf3, which attacks it and forces it to retreat. Stockfish's best move, Qxg3#, is checkmate on the spot because the queen captures the pawn on g3 and attacks the king on e1, which has no escape squares.
 
 ---
 

@@ -83,6 +83,21 @@ Because `n = 50` is small, individual step-to-step differences are **directional
 - In `GRPO v7` (`250` steps, `beta=0.04, lr=8e-6`), the policy drifted from `SFT v6` (`PPL 1.66 → 1.73`) and collapsed onto a generic template (`"moves that knight to safety"` on `#26, 32, 34, 35, 41` even when the knight moving was on `c6` rather than the hanging knight on `h6`).
 - In `GRPO v8` (`100` steps, `beta=0.08, lr=4e-6`), doubling the KL penalty and halving the learning rate kept `PPL` at `1.67` while fixing 3 errors (`#12, 33, 38`) with 1 regression (`#28`: `"f7 is defended only by the king"` instead of attacked by the king).
 
+### Known Evaluation Failure: False Negative in Factual Error Detection
+
+During post-evaluation review, a concrete false negative was identified in `evaluations/eval_grpo_v8.json` (**Example #1**, FEN `r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3`, played `3...Nf6??`, refutation `4. Qxf7#`):
+
+- **Verbatim model response (`GRPO v8`):** *"Your move Nf6 was bad because it left the f7-pawn completely undefended, allowing White to deliver immediate checkmate with Qxf7#. Stockfish's best move g6 attacks the queen on h5, forcing it to retreat and preventing the mate."*
+- **Factual error:** The `f7` pawn is **not** undefended—it is defended by Black's king on `e8`. `4. Qxf7#` is checkmate because White's bishop on `c4` protects the queen on `f7`, preventing `Kxf7`.
+- **Original evaluator verdicts:**
+  - **LLM Judge (`deepseek/deepseek-v4.1-flash-1214`):** `score: 5`, `factual_error: False`.
+  - **Deterministic reward (`chess_reward.py`):** `reward: 1.6`, `errors: []`.
+- **Verified causes vs. hypotheses:**
+  - *Verified in `chess_reward.py`:* The `falsely_claimed_undefended` regex only matches `"undefended <piece> on <sq>"` or `"on <sq> ... undefended"`, so `"f7-pawn completely undefended"` did not trigger the check even though `python-chess` confirms `e8` defends `f7`.
+  - *Verified in `eval_grpo_v8.json`:* The teacher reference itself contained the loose phrasing `"left the f7-pawn undefended"`, and the LLM judge prompt shows that teacher reference alongside the student output—likely causing the judge to accept the same imprecise phrasing rather than checking `Ke8`'s defense from first principles.
+
+> **Important qualification:** Reported factual error rates (`16%`–`28%`) reflect errors detected by our current evaluation protocol (`LLM-as-a-Judge` + `chess_reward.py`) and should **not** be interpreted as exhaustive ground-truth error rates.
+
 ---
 
 ## 6. Reward Function Audit (`src/chess_coach/chess_reward.py`)
